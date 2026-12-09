@@ -1,0 +1,863 @@
+#dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#dashboard .orchard {
+  background: linear-gradient(145deg, #244b35, #192f24);
+  border: 1px solid #376548;
+  border-radius: 16px;
+  padding: 16px 12px;
+  margin: 0;
+  min-width: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,.18);
+  transition: transform .2s ease;
+}
+
+#dashboard .orchard h3 {
+  font-size: 13px;
+  color: #b8d9bf;
+  line-height: 1.8;
+  margin: 0 0 12px;
+}
+
+#dashboard .orchard h2 {
+  font-size: 27px;
+  color: #91e69d;
+  margin: 0;
+  direction: rtl;
+  font-weight: bold;
+}
+
+@media (max-width: 360px) {
+  #dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Interactive button feedback */
+button {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  animation: buttonVibrate 0.18s ease;
+  transform: scale(0.96);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.35);
+}
+
+@keyframes buttonVibrate {
+  0% { transform: scale(0.96) translateX(0); }
+  25% { transform: scale(0.96) translateX(-2px); }
+  50% { transform: scale(0.96) translateX(2px); }
+  75% { transform: scale(0.96) translateX(-1px); }
+  100% { transform: scale(0.96) translateX(0); }
+}
+
+/* WHEATPI Agro - tactile menu buttons */
+.home-grid button {
+  position: relative;
+  transition: transform 0.12s ease, filter 0.12s ease !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-grid button:active {
+  transform: scale(0.94) !important;
+  filter: brightness(0.82) !important;
+  animation: menuShake 0.2s ease !important;
+}
+
+@keyframes menuShake {
+  0%, 100% { translate: 0 0; }
+  25% { translate: -2px 0; }
+  50% { translate: 2px 0; }
+  75% { translate: -1px 0; }
+}
+
+/* WHEATPI Agro - Modern Dashboard */
+:root {
+  --bg: #171020;
+  --surface: #17271e;
+  --surface-2: #20372a;
+  --green: #83d99a;
+  --gold: #e5bd68;
+  --muted: #a9bdad;
+  --border: rgba(229,189,104,.2);
+}
+
+body {
+  background: radial-gradient(ellipse at top, #38234f 0%, var(--bg) 58%);
+  color: #f3f7f1;
+}
+
+header {
+  background: linear-gradient(120deg, #173b29, #10271b);
+  border-bottom: 1px solid var(--border);
+  padding: 16px;
+}
+
+header h1 {
+  color: var(--gold);
+  font-size: 23px;
+  margin: 4px 0;
+}
+
+header p {
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 14px;
+}
+
+.card {
+  background: linear-gradient(145deg, #1b3024, #14231b);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  padding: 17px;
+  margin: 14px 0;
+}
+
+.card h2 {
+  color: var(--green);
+  font-size: 18px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.home-grid button {
+  min-height: 76px;
+  margin: 0;
+  padding: 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #294a35, #1b3325);
+  color: #f4f8ef;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.home-grid button.active {
+  background: linear-gradient(145deg, #47794f, #294a35);
+  border-color: var(--gold);
+}
+
+input, select, textarea {
+  background: #0f2017;
+  color: #f3f7f1;
+  border: 1px solid #355340;
+  border-radius: 10px;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #8fa596;
+}
+
+button {
+  border-radius: 11px;
+}
+
+#userMenuButton {
+  width: auto;
+  background: #294a35;
+  color: var(--gold);
+  border: 1px solid var(--border);
+}
+
+#dashboard .orchard {
+  background: linear-gradient(145deg, #254a34, #172b20);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+@media (max-width: 360px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Welcome Banner */
+.welcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  margin: 16px 0;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #28583a, #173323 65%, #10251a);
+  border: 1px solid rgba(229,189,104,.45);
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  overflow: hidden;
+}
+
+.welcome-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.welcome-kicker {
+  color: #e5bd68;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.welcome-banner h3 {
+  color: #fff4d8;
+  font-size: 17px;
+  line-height: 1.9;
+  margin: 10px 0 5px;
+}
+
+.welcome-banner p {
+  color: #d0e2d2;
+  font-size: 12px;
+  line-height: 2;
+  margin: 0;
+}
+
+.welcome-mark {
+  font-size: 48px;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.3));
+}
+
+
+/* AI Agricultural Assistant */
+.ai-assistant {
+  background: linear-gradient(145deg, #203e2c, #12251a);
+  border: 1px solid rgba(229,189,104,.55);
+  border-radius: 20px;
+  padding: 18px;
+  margin: 18px 0;
+  box-shadow: 0 8px 26px rgba(0,0,0,.25);
+}
+
+.ai-assistant-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #f5d58b;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.ai-status {
+  background: rgba(131,217,154,.12);
+  color: #91e69d;
+  border: 1px solid rgba(131,217,154,.3);
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+.ai-assistant p {
+  color: #c7d9ca;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.ai-assistant textarea {
+  width: 100%;
+  min-height: 85px;
+  resize: vertical;
+  background: #0c1b13;
+  border: 1px solid #45664b;
+  color: white;
+  padding: 13px;
+  border-radius: 12px;
+}
+
+.ai-assistant button {
+  background: linear-gradient(100deg, #e5bd68, #f3d993);
+  color: #26351f;
+  font-weight: bold;
+  min-height: 46px;
+}
+
+.ai-assistant small {
+  display: block;
+  color: #9eb4a2;
+  font-size: 10px;
+  line-height: 2;
+  margin-top: 9px;
+}
+
+#aiAnswer:not([hidden]) {
+  background: #14291c;
+  border: 1px solid #45664b;
+  border-radius: 12px;
+  padding: 13px;
+  margin-top: 12px;
+  color: #e4f1e5;
+  line-height: 2;
+}
+
+/* ROSTA Modern Dashboard */
+#dashboard {
+  display: block;
+  margin-top: 20px;
+}
+
+#dashboard .dashboard-heading {
+  color: #e5bd68;
+  font-size: 17px;
+  margin: 0 0 14px;
+  text-align: center;
+}
+
+#dashboard .dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#dashboard .dashboard-stat {
+  min-width: 0;
+  padding: 16px 12px;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #38234f, #21152f);
+  border: 1px solid rgba(197, 157, 230, .28);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .22);
+  text-align: center;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+#dashboard .dashboard-stat:active {
+  transform: scale(.97);
+}
+
+#dashboard .dashboard-stat-icon {
+  font-size: 25px;
+  margin-bottom: 9px;
+}
+
+#dashboard .dashboard-stat-label {
+  color: #d7c5e8;
+  font-size: 12px;
+  line-height: 1.8;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#dashboard .dashboard-stat-value {
+  color: #e5bd68;
+  font-size: 21px;
+  font-weight: bold;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  direction: auto;
+}
+
+@media (min-width: 600px) {
+  #dashboard .dashboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  #dashboard .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* BOOF Agri Theme System */
+:root {
+  --text: #f3f7f1;
+  --button-text: #f4f8ef;
+  --page-glow: #38234f;
+  --header-start: #173b29;
+  --header-end: #10271b;
+  --card-start: #1b3024;
+  --card-end: #14231b;
+  --button-start: #294a35;
+  --button-end: #1b3325;
+  --button-active: #47794f;
+  --input-bg: #0f2017;
+  --input-border: #355340;
+  --welcome-start: #28583a;
+  --welcome-end: #10251a;
+}
+
+body {
+  background: radial-gradient(ellipse at top, var(--page-glow) 0%, var(--bg) 58%);
+  color: var(--text);
+}
+
+header {
+  background: linear-gradient(120deg, var(--header-start), var(--header-end));
+}
+
+.card {
+  background: linear-gradient(145deg, var(--card-start), var(--card-end));
+  border-color: var(--border);
+}
+
+.home-grid button {
+  background: linear-gradient(145deg, var(--button-start), var(--button-end));
+  color: var(--button-text);
+}
+
+.home-grid button.active {
+  background: linear-gradient(145deg, var(--button-active), var(--button-start));
+}
+
+input, select, textarea,
+.ai-assistant textarea {
+  background: var(--input-bg);
+  color: var(--text);
+  border-color: var(--input-border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+#userMenuButton {
+  background: var(--button-start);
+  color: var(--gold);
+}
+
+#dashboard .orchard {
+  background: linear-gradient(145deg, var(--button-start), var(--card-end));
+  border-color: var(--border);
+}
+
+#dashboard .orchard h3,
+#dashboard .dashboard-stat-label {
+  color: var(--muted);
+}
+
+#dashboard .orchard h2,
+#dashboard .dashboard-stat-value,
+#dashboard .dashboard-heading {
+  color: var(--green);
+}
+
+.welcome-banner {
+  background: linear-gradient(125deg, var(--welcome-start), var(--header-start) 65%, var(--welcome-end));
+  border-color: var(--border);
+}
+
+.welcome-kicker,
+.welcome-banner h3,
+.ai-assistant-title {
+  color: var(--gold);
+}
+
+.welcome-banner p,
+.ai-assistant p,
+.ai-assistant small {
+  color: var(--muted);
+}
+
+.ai-assistant {
+  background: linear-gradient(145deg, var(--surface-2), var(--surface));
+  border-color: var(--border);
+}
+
+.ai-assistant button {
+  background: linear-gradient(100deg, var(--gold), var(--green));
+  color: var(--bg);
+}
+
+.ai-status {
+  background: var(--surface-2);
+  color: var(--green);
+  border-color: var(--border);
+}
+
+#aiAnswer:not([hidden]) {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+#dashboard .dashboard-stat {
+  background: linear-gradient(145deg, var(--surface-2), var(--surface));
+  border-color: var(--border);
+}
+
+#dashboard .dashboard-stat-value {
+  color: var(--gold);
+}
+
+#dashboard .dashboard-stat-label {
+  color: var(--muted);
+}
+
+/* Light theme readability */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="light"] body {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .home-grid button {
+  color: var(--button-text);
+}
+
+:root[data-theme="light"] .ai-assistant button {
+  color: #203b29;
+}
+
+:root[data-theme="light"] .welcome-banner h3,
+:root[data-theme="light"] .welcome-kicker,
+:root[data-theme="light"] .ai-assistant-title {
+  color: var(--gold);
+}
+
+:root[data-theme="light"] .welcome-banner p {
+  color: var(--muted);
+}
+
+:root[data-theme="light"] .welcome-mark {
+  filter: none;
+}
+
+:root[data-theme="light"] input,
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea {
+  color-scheme: light;
+}
+
+
+/* BOOF Agri Theme Studio - Professional UI */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.theme-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 96px;
+  padding: 10px 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+
+.theme-option:hover {
+  border-color: var(--gold);
+}
+
+.theme-option.active {
+  border: 2px solid var(--gold);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px rgba(229,189,104,.12);
+}
+
+.theme-option:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.theme-option strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.theme-option small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.theme-swatch {
+  display: block;
+  width: 44px;
+  height: 25px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+}
+
+.forest-swatch { background: linear-gradient(120deg,#173b29 50%,#e5bd68 50%); }
+.ocean-swatch { background: linear-gradient(120deg,#102b49 50%,#42a5f5 50%); }
+.royal-swatch { background: linear-gradient(120deg,#382052 50%,#b69bea 50%); }
+.earth-swatch { background: linear-gradient(120deg,#493324 50%,#c58a55 50%); }
+.turquoise-swatch { background: linear-gradient(120deg,#104b4b 50%,#54c6bd 50%); }
+.light-swatch { background: linear-gradient(120deg,#f5f8f2 50%,#76ad78 50%); }
+
+.theme-hint {
+  color: var(--muted);
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .theme-option {
+    min-height: 92px;
+  }
+}
+
+
+/* BOOF Agri Analytics */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.analytics-chart-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .08);
+}
+
+.analytics-chart-card h3 {
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-size: 16px;
+}
+
+.analytics-chart-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.analytics-chart-pair > div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.analytics-chart-pair h4 {
+  margin: 0 0 8px;
+  color: var(--green);
+  text-align: center;
+  font-size: 13px;
+}
+
+.analytics-chart-pair canvas {
+  display: block;
+  width: 100% !important;
+  max-height: 230px;
+}
+
+#analyticsStatus {
+  color: var(--muted);
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+@media (max-width: 700px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .analytics-chart-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* BOOF Agri - Unified back buttons for app modules */
+.boof-back-button {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin: 0 0 14px;
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--gold);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--green);
+  font: inherit;
+  font-weight: 700;
+  text-align: right;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.boof-back-button:hover {
+  background: var(--surface);
+  border-color: var(--gold);
+}
+
+.boof-back-button:active {
+  transform: scale(.99);
+}
+
+.boof-back-button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+
+
+/* BOOF Agri Professional Weather Dashboard */
+#weatherCard {
+  overflow: hidden;
+}
+
+#weatherInsights,
+#weatherHourly,
+#weatherCharts,
+#weatherDaily {
+  margin-top: 18px;
+}
+
+.weather-current-grid,
+.weather-insight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.weather-current-main,
+.weather-metric,
+.weather-insight,
+.weather-hour-item,
+.weather-day-item,
+.weather-chart-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.weather-current-main {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--header-start), var(--header-end));
+  color: #fff;
+}
+
+.weather-current-main .weather-temperature {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.weather-metric strong,
+.weather-insight strong {
+  display: block;
+  margin-top: 7px;
+  color: var(--green);
+  font-size: 19px;
+}
+
+.weather-insight {
+  border-inline-start: 4px solid var(--gold);
+}
+
+.weather-hourly-list,
+.weather-daily-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(125px, 1fr);
+  gap: 10px;
+  overflow-x: auto;
+  padding: 8px 2px 14px;
+  scroll-snap-type: x proximity;
+}
+
+.weather-hour-item,
+.weather-day-item {
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.weather-hour-item strong,
+.weather-day-item strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.weather-chart-card {
+  margin-top: 12px;
+  padding: 15px;
+}
+
+.weather-chart-card h3,
+#weatherHourly h3,
+#weatherDaily h3 {
+  color: var(--gold);
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.weather-chart-card canvas {
+  display: block;
+  width: 100% !important;
+  max-height: 230px;
+}
+
+.weather-loading {
+  opacity: .7;
+}
+
+@media (min-width: 650px) {
+  .weather-current-grid,
+  .weather-insight-grid,
+  #weatherCharts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .weather-current-main {
+    grid-column: span 2;
+  }
+
+  #weatherCharts {
+    display: grid;
+    gap: 12px;
+  }
+
+  .weather-chart-card {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .weather-current-grid,
+  .weather-insight-grid {
+    grid-template-columns: 1fr;
+  }
+}

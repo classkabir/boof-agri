@@ -1,0 +1,25 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+__pycache__
+*.pyc
+*.log
+*.bak
+*.auth-bak
+*.backup.*
+*.tar.gz
+backups/
+node_modules/
+.DS_Store
+*.pid
+server.pid
+
+# Local development backups
+*.backup
+*.backup-*
+*.before-*
+*.pre-*
+*.debug-backup
+*~

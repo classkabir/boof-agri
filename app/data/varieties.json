@@ -1,0 +1,37 @@
+{
+  "apple": [
+    {"name":"رد دلیشز (Red Delicious)","type":"رقم سیب"},
+    {"name":"گلدن دلیشز (Golden Delicious)","type":"رقم سیب"},
+    {"name":"گالا (Gala)","type":"رقم سیب"},
+    {"name":"فوجی (Fuji)","type":"رقم سیب"},
+    {"name":"گرنی اسمیت (Granny Smith)","type":"رقم سیب"}
+  ],
+  "wheat": [
+    {"name":"میهن","type":"رقم گندم"},
+    {"name":"پیشگام","type":"رقم گندم"},
+    {"name":"سرداری","type":"رقم گندم"},
+    {"name":"چمران ۲","type":"رقم گندم"}
+  ],
+  "sunflower": [
+    {"name":"S400","type":"هیبرید آفتابگردان"}
+  ],
+  "grape": [
+    {"name":"عسکری","type":"رقم انگور"},
+    {"name":"شاهانی","type":"رقم انگور"},
+    {"name":"ریش‌بابا","type":"رقم انگور"},
+    {"name":"فخری","type":"رقم انگور"}
+  ],
+  "almond": [
+    {"name":"فرانیس (Ferragnes)","type":"رقم بادام"},
+    {"name":"فرادئول (Ferraduel)","type":"رقم بادام"},
+    {"name":"نانوپریل (Nonpareil)","type":"رقم بادام"}
+  ],
+  "peach": [
+    {"name":"ردهاون (Redhaven)","type":"رقم هلو"},
+    {"name":"البرتا (Elberta)","type":"رقم هلو"}
+  ],
+  "walnut": [
+    {"name":"چندلر (Chandler)","type":"رقم گردو"},
+    {"name":"فرنور (Fernor)","type":"رقم گردو"}
+  ]
+}

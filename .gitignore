@@ -1,0 +1,65 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+*.log
+*.backup.*
+app/index.backup.html
+
+# Local backups and temporary files
+*.bak
+*.auth-bak
+*.backup.*
+backups/
+*.log
+crop-check.js
+
+# Additional local backups
+*.backup
+*.backup.*
+*.before-*
+*.debug-backup
+*.pre-i18n*
+*.bak
+*.tar.gz
+
+# Test and temporary files
+app/test*.html
+server.log
+
+# Ignore all backup files
+*.backup*
+*.before-*
+*.bak
+*.auth-bak
+
+# Temporary test files
+app/test*.html
+
+# BOOF Agri local backups and editor files
+*.backup*
+*.before-*
+*.bak
+*.auth-bak
+*.debug-backup
+*.pre-*
+*.log
+*.tmp
+*.old
+*~
+.DS_Store
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Additional project backups and temporary folders
+*backup*
+.brand-backup-*/
+.tmp-chartjs/
+server.pid
+*.pid

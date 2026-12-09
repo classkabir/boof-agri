@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "WHEATPI Agro",
+  "short_name": "WHEATPI",
+  "description": "دستیار هوشمند کشاورزی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101c17",
+  "theme_color": "#183c2a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

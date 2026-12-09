@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پرونده تخصصی محصول | WHEATPI Agro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101c17;color:white;font-family:Tahoma,sans-serif}
+header{background:#183c2a;padding:18px}
+h1{color:#91e69d;margin:8px 0}
+main{padding:14px;max-width:850px;margin:auto}
+.card{background:#1b3025;padding:17px;margin:14px 0;border-radius:14px}
+input,textarea,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:9px;font-size:15px;font-family:Tahoma}
+input,textarea{background:#f1f5f2;color:#15251b}
+textarea{min-height:85px;resize:vertical}
+button{background:#91e69d;color:#102016;font-weight:bold;cursor:pointer}
+.back{background:#456452;color:white}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nav button{background:#294638;color:white;border:1px solid #52735d}
+label{display:block;margin-top:12px;color:#b8e9c2}
+p{line-height:2}
+#status{padding:12px;border-radius:8px;background:#294638}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌾 WHEATPI Agro</h1>
+<p>پرونده تخصصی محصولات کشاورزی</p>
+</header>
+
+<main>
+
+<button class="back" type="button" onclick="history.back()">← بازگشت به بانک محصولات</button>
+
+<div class="card">
+<h2 id="cropName">در حال بارگذاری...</h2>
+<p id="cropEnglish"></p>
+<p id="cropCategory"></p>
+</div>
+
+<div class="card">
+<h3>📑 بخش‌های پرونده</h3>
+<div class="nav">
+<button type="button" onclick="goTo('basic')">🌱 مشخصات محصول</button>
+<button type="button" onclick="goTo('soil')">🌍 وضعیت خاک</button>
+<button type="button" onclick="goTo('water')">💧 آبیاری</button>
+<button type="button" onclick="goTo('fertilizer')">🌿 کوددهی</button>
+<button type="button" onclick="goTo('pests')">🔬 آفات و بیماری‌ها</button>
+<button type="button" onclick="goTo('notes')">📝 یادداشت‌ها</button>
+</div>
+</div>
+
+<form id="cropForm">
+
+<div class="card" id="basic">
+<h3>🌱 مشخصات محصول</h3>
+<label>رقم یا گونه</label>
+<input id="variety" placeholder="مثلاً رد دلیشز">
+
+<label>تاریخ کاشت یا احداث</label>
+<input id="plantDate" type="date">
+
+<label>مساحت (متر مربع)</label>
+<input id="area" type="number" min="0" placeholder="مساحت">
+
+<label>تعداد درخت یا بوته</label>
+<input id="count" type="number" min="0" placeholder="تعداد">
+</div>
+
+<div class="card" id="soil">
+<h3>🌍 وضعیت خاک</h3>
+<textarea id="soilInfo" placeholder="نوع خاک، بافت، شوری، آهک، pH و توضیحات..."></textarea>
+</div>
+
+<div class="card" id="water">
+<h3>💧 آبیاری</h3>
+<textarea id="waterInfo" placeholder="روش آبیاری، مقدار آب، فاصله آبیاری و برنامه..."></textarea>
+</div>
+
+<div class="card" id="fertilizer">
+<h3>🌿 برنامه کوددهی</h3>
+<textarea id="fertilizerInfo" placeholder="نوع کود، مقدار، زمان و روش مصرف..."></textarea>
+</div>
+
+<div class="card" id="pests">
+<h3>🔬 آفات و بیماری‌ها</h3>
+<textarea id="pestInfo" placeholder="نام آفت یا بیماری، علائم و اقدامات انجام‌شده..."></textarea>
+</div>
+
+<div class="card" id="notes">
+<h3>📝 یادداشت‌های کشاورز</h3>
+<textarea id="notesInfo" placeholder="توضیحات تکمیلی..."></textarea>
+</div>
+
+<div class="card">
+<button type="submit">💾 ذخیره پرونده محصول</button>
+<button type="button" class="back" id="reloadButton">بارگذاری اطلاعات ذخیره‌شده</button>
+<p id="status">آماده ثبت اطلاعات</p>
+</div>
+
+</form>
+</main>
+
+<script>
+const cropId = new URLSearchParams(location.search).get("id");
+const storageKey = "wheatpi_crop_records";
+
+const fields = [
+  "variety",
+  "plantDate",
+  "area",
+  "count",
+  "soilInfo",
+  "waterInfo",
+  "fertilizerInfo",
+  "pestInfo",
+  "notesInfo"
+];
+
+let currentCrop = null;
+
+function getRecords() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey) || "{}");
+  } catch (error) {
+    return {};
+  }
+}
+
+function loadSavedRecord() {
+  const records = getRecords();
+  const data = records[cropId] || {};
+
+  fields.forEach(id => {
+    document.getElementById(id).value = data[id] || "";
+  });
+
+  document.getElementById("status").textContent =
+    records[cropId]
+      ? "پرونده ذخیره‌شده بارگذاری شد."
+      : "برای این محصول هنوز پرونده‌ای ثبت نشده است.";
+}
+
+function goTo(section) {
+  const target = document.getElementById(section);
+  if (target) {
+    target.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+
+document.getElementById("cropForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (!currentCrop) {
+    alert("اطلاعات محصول هنوز بارگذاری نشده است.");
+    return;
+  }
+
+  const records = getRecords();
+  const data = {};
+
+  fields.forEach(id => {
+    data[id] = document.getElementById(id).value.trim();
+  });
+
+  data.updatedAt = new Date().toISOString();
+  data.cropName = currentCrop.name;
+
+  try {
+    records[cropId] = data;
+    localStorage.setItem(storageKey, JSON.stringify(records));
+
+    document.getElementById("status").textContent =
+      "پرونده " + currentCrop.name + " با موفقیت ذخیره شد.";
+
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "خطا در ذخیره اطلاعات: " + error.message;
+  }
+});
+
+document.getElementById("reloadButton").addEventListener("click", loadSavedRecord);
+
+async function loadCrop() {
+  try {
+    if (!cropId) throw new Error("شناسه محصول مشخص نیست.");
+
+    const response = await fetch("data/crops.json");
+    if (!response.ok) throw new Error("فایل محصولات پیدا نشد.");
+
+    const data = await response.json();
+    const all = [...data.fruit_trees, ...data.field_crops];
+
+    currentCrop = all.find(item => item.id === cropId);
+
+    if (!currentCrop) throw new Error("محصول پیدا نشد.");
+
+    document.title = currentCrop.name + " | WHEATPI Agro";
+    document.getElementById("cropName").textContent = "🌱 " + currentCrop.name;
+    document.getElementById("cropEnglish").textContent = currentCrop.english;
+    document.getElementById("cropCategory").textContent = currentCrop.category;
+
+    loadSavedRecord();
+
+  } catch (error) {
+    document.getElementById("cropName").textContent = "خطا در بارگذاری محصول";
+    document.getElementById("status").textContent = error.message;
+  }
+}
+
+loadCrop();
+</script>
+
+</body>
+</html>

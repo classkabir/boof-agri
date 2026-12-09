@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c2a">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>BOOF Agri by WHEATPI</title>
+<link rel="stylesheet" href="dashboard.css?v=5">
+<style>
+body{margin:0;background:radial-gradient(ellipse at top,#38234f 0%,#171020 58%);color:white;font-family:Tahoma,sans-serif}
+header{background:#183c2a;padding:20px;text-align:center}
+header h1,
+header #brandSubtitle,
+header #brandTaglineEn,
+header #brandTaglineFa {
+  display:block;
+  width:100%;
+  text-align:center;
+  direction:ltr;
+  margin-left:auto;
+  margin-right:auto;
+}
+h1{color:#91e69d}
+main{padding:15px}
+.card{background:#1b3025;padding:20px;margin:14px 0;border-radius:14px}
+input,select,textarea,button{box-sizing:border-box;width:100%;padding:12px;margin:7px 0;border:0;border-radius:8px;font-size:15px}
+button{background:#91e69d;color:#102016;font-weight:bold}
+.orchard{background:#294638;padding:12px;margin:10px 0;border-radius:8px}
+.delete{background:#a83d3d;color:white}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<link rel="stylesheet" href="vendor/jalalidatepicker.min.css">
+</head>
+<body>
+
+<style>
+#rostaSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(ellipse at top, #38234f 0%, #171020 70%);
+  opacity: 1;
+  transition: opacity .55s ease;
+}
+#rostaSplash img {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+}
+#rostaSplash h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 27px;
+  letter-spacing: 2px;
+}
+#rostaSplash p {
+  margin: 0;
+  color: #d9c8eb;
+  font-size: 14px;
+  text-align: center;
+}
+#rostaSplash.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+</style>
+<div id="rostaSplash" aria-label="BOOF Agri">
+  <img src="./assets/BoofAgri.png?v=3" alt="BOOF Agri">
+  <h2>BOOF Agri</h2>
+  <p id="rostaSplashTagline">هوشمندتر رشد کن، بهتر برداشت کن.</p>
+</div>
+
+<header style="position:relative;padding-top:8px;overflow:visible">
+<img class="boof-header-logo" src="./assets/BoofAgri.png?v=3" alt="BOOF Agri" style="display:block;width:min(210px,65vw);max-height:110px;height:auto;object-fit:contain;margin:8px auto 12px">
+<p id="brandSubtitle" data-i18n="brandSubtitle">دستیار هوشمند کشاورزی</p>
+<p id="brandTaglineEn" style="font-size:14px;font-weight:bold;margin:8px 0 2px">Grow Smarter. Harvest Better.</p>
+<p id="brandTaglineFa" style="font-size:13px;margin:2px 0 10px">هوشمندتر رشد کن، بهتر برداشت کن.</p>
+<div class="settings-menu-wrap" style="position:absolute;top:8px;right:8px;z-index:1100;display:inline-block;margin:0">
+  <button type="button" id="settingsMenuButton"
+    aria-label="تنظیمات" title="تنظیمات" aria-expanded="false"
+    style="font-size:20px;width:44px;height:44px;padding:8px;border-radius:12px">⚙️</button>
+  <div id="settingsMenu" hidden
+    style="position:absolute;top:52px;right:0;left:auto;z-index:1200;width:min(240px, calc(100vw - 24px));max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.2);text-align:right">
+    <label for="language" style="display:block;padding:8px 6px">🌐 انتخاب زبان</label>
+    <select id="language" aria-label="انتخاب زبان" onchange="changeLanguage(this.value)"
+      style="width:100%;min-height:40px;padding:7px;border-radius:9px">
+      <option value="fa">فارسی</option>
+      <option value="en">English</option>
+    </select>
+    <button type="button" data-page="themes"
+      style="display:block;width:100%;margin:6px 0;padding:10px;text-align:right">🎨 تنظیمات تم رنگ</button>
+<button type="button" id="creatorInfoButton" aria-expanded="false"
+style="display:block;width:100%;margin:6px 0;padding:10px;text-align:right">🦉 معرفی توسعه‌دهنده</button>
+    <button type="button" id="userMenuButton"
+      aria-label="حساب کاربری" aria-expanded="false"
+      style="display:block;width:100%;margin:6px 0;padding:10px;text-align:right">👤 حساب کاربری</button>
+  </div>
+</div>
+</header>
+
+
+<main>
+
+<div class="card" id="authCard" hidden>
+<h2 data-i18n="accountTitle">🔐 حساب کاربری</h2>
+<p id="authStatus" data-i18n="authStatus">برای همگام‌سازی اطلاعات، وارد حساب خود شوید.</p>
+  <p id="authUserEmail" style="font-weight:bold;direction:ltr;text-align:left"></p>
+<input id="authEmail" type="email" placeholder="آدرس ایمیل" data-i18n-placeholder="emailPlaceholder" autocomplete="email">
+<div style="display:flex;gap:8px;align-items:center">
+<input id="authPassword" type="password" placeholder="رمز عبور" data-i18n-placeholder="passwordPlaceholder" autocomplete="current-password" style="flex:1;min-width:0">
+<button type="button" id="togglePassword" style="width:48px;min-width:48px;flex-shrink:0;margin:7px 0;padding:12px 0">👁️</button>
+</div>
+
+
+<button type="button" id="signUpBtn" data-i18n="signUp">ثبت‌نام</button>
+<button type="button" id="signInBtn" data-i18n="signIn">ورود</button>
+<button type="button" id="piSignInBtn">ورود با حساب Pi Network</button>
+<p id="piAuthStatus" aria-live="polite"></p>
+<button type="button" id="resetPasswordBtn" data-i18n="resetPassword">بازیابی رمز عبور</button>
+<button type="button" id="signOutBtn" hidden data-i18n="signOut">خروج از حساب</button>
+
+
+</div>
+<div class="card" id="homeMenu">
+  <h2 data-i18n="sectionsTitle">🌾 بخش‌های BOOF Agri</h2>
+  <div class="home-grid">
+    <button type="button" data-page="home" data-i18n="navHome">🏠 صفحه اصلی</button>
+    <button type="button" data-page="weather" data-i18n="navWeather">🌦️ هواشناسی</button>
+    <button type="button" data-page="orchards" data-i18n="navOrchards">🌳 باغ و مزرعه</button>
+    <button type="button" data-page="operations" data-i18n="navOperations">🧑‍🌾 عملیات کشاورزی</button>
+    <button type="button" data-page="finance" data-i18n="navFinance">💰 حسابداری</button>
+    <button type="button" data-page="profiles" data-i18n="navProfiles">📒 پرونده محصولات</button>
+    <button type="button" data-page="disease" data-i18n="navDisease">🩺 تشخیص بیماری</button>
+    <button type="button" data-page="crops" data-i18n="navCrops">🌿 بانک محصولات</button>
+<button type="button" data-page="inventory" data-i18n="navInventory">📦 انبار سموم و کودها</button>
+    <button type="button" data-page="irrigations">💧 مدیریت آبیاری</button>
+    <button type="button" data-page="livestock">🐄 دامداری</button>
+<button type="button" data-page="analytics">📊 آمار و عملکرد</button>
+  </div>
+</div>
+
+
+
+
+
+<div class="card" id="analyticsPanel" style="display:none">
+  <h2>📊 آمار و عملکرد BOOF Agri</h2>
+  <button type="button" data-page="home">← بازگشت به صفحه اصلی</button>
+  <p id="analyticsStatus">در انتظار دریافت اطلاعات...</p>
+  <div class="analytics-grid">
+    <section class="analytics-chart-card"><h3>💰 عملکرد مالی</h3>
+      <div class="analytics-chart-pair">
+        <div><h4>Pie</h4><canvas id="financePieChart"></canvas></div>
+        <div><h4>Doughnut</h4><canvas id="financeDoughnutChart"></canvas></div>
+      </div>
+    </section>
+    <section class="analytics-chart-card"><h3>🧑‍🌾 سهم عملیات کشاورزی</h3>
+      <div class="analytics-chart-pair">
+        <div><h4>Pie</h4><canvas id="operationsPieChart"></canvas></div>
+        <div><h4>Doughnut</h4><canvas id="operationsDoughnutChart"></canvas></div>
+      </div>
+    </section>
+    <section class="analytics-chart-card"><h3>🌳 وضعیت باغ‌ها و درختان</h3>
+      <div class="analytics-chart-pair">
+        <div><h4>Pie</h4><canvas id="orchardsPieChart"></canvas></div>
+        <div><h4>Doughnut</h4><canvas id="orchardsDoughnutChart"></canvas></div>
+      </div>
+    </section>
+    <section class="analytics-chart-card"><h3>💧 آمار آبیاری</h3>
+      <div class="analytics-chart-pair">
+        <div><h4>Pie</h4><canvas id="irrigationPieChart"></canvas></div>
+        <div><h4>Doughnut</h4><canvas id="irrigationDoughnutChart"></canvas></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="card" id="themePanel" style="display:none">
+  <h2>🎨 استودیوی رنگ BOOF Agri</h2>
+<button type="button" data-page="home" style="width:100%;margin:8px 0 12px">✕ بستن تنظیمات ظاهر</button>
+  <p>ظاهر برنامه را مطابق سلیقه خود انتخاب کن. انتخابت به‌صورت خودکار ذخیره می‌شود.</p>
+  <div class="theme-grid">
+    <button type="button" class="theme-option" data-theme-choice="forest" aria-pressed="false">
+      <span class="theme-swatch forest-swatch"></span><strong>جنگل سبز</strong><small>سبز و طلایی</small>
+    </button>
+    <button type="button" class="theme-option" data-theme-choice="ocean" aria-pressed="false">
+      <span class="theme-swatch ocean-swatch"></span><strong>اقیانوس</strong><small>سرمه‌ای و آبی</small>
+    </button>
+    <button type="button" class="theme-option" data-theme-choice="royal" aria-pressed="false">
+      <span class="theme-swatch royal-swatch"></span><strong>سلطنتی</strong><small>بنفش و یاسی</small>
+    </button>
+    <button type="button" class="theme-option" data-theme-choice="earth" aria-pressed="false">
+      <span class="theme-swatch earth-swatch"></span><strong>خاک و زمین</strong><small>قهوه‌ای و مسی</small>
+    </button>
+    <button type="button" class="theme-option" data-theme-choice="turquoise" aria-pressed="false">
+      <span class="theme-swatch turquoise-swatch"></span><strong>فیروزه‌ای</strong><small>سبزآبی و روشن</small>
+    </button>
+    <button type="button" class="theme-option" data-theme-choice="light" aria-pressed="false">
+      <span class="theme-swatch light-swatch"></span><strong>روشن</strong><small>سفید و سبز</small>
+    </button>
+  </div>
+  <p class="theme-hint">برای تغییر ظاهر، روی یکی از کارت‌ها بزن.</p>
+</div>
+
+<div class="card" id="inventoryPanel" style="display:none">
+  <button type="button" class="boof-back-button" data-page="home">
+    ← بازگشت به برنامه اصلی
+  </button>
+
+  <h2 data-i18n="inventoryTitle">📦 انبار نهاده‌های کشاورزی</h2>
+  <p data-i18n="inventoryDesc">ثبت و مدیریت سموم، کودها و سایر نهاده‌ها</p>
+  <div id="inventoryStatus" data-i18n="inventoryReady">آماده ثبت اطلاعات</div>
+
+  <form id="inventoryForm">
+    <label data-i18n="barcode">بارکد کالا</label>
+    <input id="inventoryBarcode" type="text" placeholder="اسکن یا ورود دستی بارکد" data-i18n-placeholder="barcodePlaceholder">
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+      <button type="button" id="startInventoryScan" data-i18n="scanBarcode">📷 اسکن بارکد</button>
+      <button type="button" id="stopInventoryScan" data-i18n="stopCamera">⏹ توقف دوربین</button>
+    </div>
+
+    <div id="inventoryScanner" style="max-width:400px;margin:10px auto"></div>
+
+    <label data-i18n="itemName">نام کالا *</label>
+    <input id="inventoryName" required placeholder="نام تجاری سم یا کود" data-i18n-placeholder="itemNamePlaceholder">
+
+    <label data-i18n="inputCategory">نوع نهاده *</label>
+    <select id="inventoryCategory" required>
+      <option value="سم" data-i18n="pesticide">سم</option>
+      <option value="کود" data-i18n="fertilizer">کود</option>
+      <option value="سایر" data-i18n="other">سایر</option>
+    </select>
+
+    <label data-i18n="activeIngredient">ماده مؤثره</label>
+    <input id="inventoryIngredient" placeholder="مثلاً ایمیداکلوپراید" data-i18n-placeholder="ingredientPlaceholder">
+
+    <label data-i18n="manufacturer">شرکت سازنده</label>
+    <input id="inventoryManufacturer" placeholder="نام تولیدکننده" data-i18n-placeholder="manufacturerPlaceholder">
+
+    <label data-i18n="quantity">مقدار موجودی *</label>
+    <input id="inventoryQuantity" type="number" min="0" step="0.01" value="0" required>
+
+    <label data-i18n="unit">واحد</label>
+    <select id="inventoryUnit">
+      <option value="کیلوگرم" data-i18n="kg">کیلوگرم</option>
+      <option value="لیتر" data-i18n="liter">لیتر</option>
+      <option value="گرم" data-i18n="gram">گرم</option>
+      <option value="میلی‌لیتر" data-i18n="milliliter">میلی‌لیتر</option>
+      <option value="عدد" data-i18n="piece">عدد</option>
+      <option value="بسته" data-i18n="package">بسته</option>
+    </select>
+
+    <label data-i18n="expiryDate">تاریخ انقضا</label>
+    <input id="inventoryExpiry" type="date">
+
+    <label data-i18n="notes">یادداشت</label>
+    <textarea id="inventoryNotes" placeholder="توضیحات تکمیلی" data-i18n-placeholder="notesPlaceholder"></textarea>
+
+    <button type="submit" data-i18n="saveInventory">💾 ثبت در انبار</button>
+  </form>
+
+  <hr>
+  <h3 data-i18n="inventoryStock">📋 موجودی انبار</h3>
+  <div id="inventoryList">در حال بارگذاری...</div>
+</div>
+
+<div class="card" id="cropBank">
+  <button type="button" class="boof-back-button" data-page="home">
+    ← بازگشت به برنامه اصلی
+  </button>
+
+<h2 data-i18n="cropBankTitle">🌿 بانک درختان و محصولات</h2>
+<input id="cropSearch" placeholder="جست‌وجوی محصول یا نام انگلیسی" data-i18n-placeholder="cropSearchPlaceholder">
+<select id="cropCategory">
+<option value="all" data-i18n="allCrops">همه محصولات</option>
+<option value="fruit_trees" data-i18n="fruitTrees">درختان میوه</option>
+<option value="field_crops" data-i18n="fieldCrops">محصولات زراعی</option>
+</select>
+<div id="cropSection">در حال بارگذاری محصولات...</div>
+</div>
+
+
+<div class="card" id="dashboardPanel">
+<h2 data-i18n="dashboardPanelTitle">📊 مرکز مدیریت هوشمند مزرعه</h2>
+<div class="welcome-banner" id="welcomeBanner">
+  <div class="welcome-copy">
+    <span class="welcome-kicker">BOOF Agri</span>
+    <h3 data-i18n="welcomeTitle">به مزرعه هوشمند خودت خوش آمدی 🌱</h3>
+    <p data-i18n="welcomeDescription">همه چیز برای مدیریت بهتر، رشد بیشتر و برداشت پربارتر آماده است.</p>
+  </div>
+  <div class="welcome-mark">🌾</div>
+</div>
+
+<div class="ai-assistant" id="aiAssistant">
+  <div class="ai-assistant-title">
+    <span data-i18n="assistantTitle">🤖 دستیار هوشمند کشاورزی</span>
+    <span class="ai-status" data-i18n="assistantStatus">آماده راهنمایی</span>
+  </div>
+  <p data-i18n="assistantDescription">سؤالت درباره باغ، آفات، بیماری‌ها، کوددهی یا آبیاری را بنویس.</p>
+  <textarea id="aiQuestion" rows="3" placeholder="مثلاً چرا برگ درخت سیب زرد می‌شود؟" data-i18n-placeholder="assistantPlaceholder"></textarea>
+  <button type="button" id="askAssistant" data-i18n="assistantSend">✨ ارسال سؤال</button>
+  <div id="aiAnswer" hidden></div>
+  <small data-i18n="assistantFootnote">پاسخ‌گویی بر پایه بانک دانش کشاورزی BOOF Agri 🌱</small>
+</div>
+
+<div id="dashboard">در حال محاسبه...</div>
+</div>
+
+<div class="card" id="weatherCard">
+  <button type="button" class="boof-back-button" data-page="home">
+    ← بازگشت به برنامه اصلی
+  </button>
+
+<h2 data-i18n="weatherTitle">🌦️ هواشناسی کشاورزی</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+  <input id="weatherCity" value="Piranshahr" placeholder="نام شهر" data-i18n-placeholder="cityPlaceholder">
+  <button type="button" id="weatherSearchBtn" data-i18n="weatherSearch">بررسی هوا</button>
+</div>
+<p id="weatherStatus" data-i18n="weatherStatus">برای دریافت وضعیت آب‌وهوا دکمه را بزنید.</p>
+<div id="weatherCurrent"></div>
+
+<section id="weatherInsights"></section>
+
+<section id="weatherHourly">
+  <h3>🕒 پیش‌بینی ساعتی ۴۸ ساعت آینده</h3>
+</section>
+
+<section id="weatherCharts">
+  <div class="weather-chart-card">
+    <h3>🌡️ نمودار دمای هوا</h3>
+    <canvas id="weatherTempChart"></canvas>
+  </div>
+  <div class="weather-chart-card">
+    <h3>💧 نمودار رطوبت</h3>
+    <canvas id="weatherHumidityChart"></canvas>
+  </div>
+  <div class="weather-chart-card">
+    <h3>🌧️ نمودار بارش</h3>
+    <canvas id="weatherRainChart"></canvas>
+  </div>
+  <div class="weather-chart-card">
+    <h3>💨 نمودار سرعت باد</h3>
+    <canvas id="weatherWindChart"></canvas>
+  </div>
+</section>
+
+<section id="weatherDaily">
+  <h3>📅 پیش‌بینی روزانه ۱۴ روز آینده</h3>
+</section>
+
+<div id="weatherForecast" hidden></div>
+</div>
+
+<div class="card" id="orchardFormPanel">
+  <button type="button" class="boof-back-button" data-page="home">
+    ← بازگشت به برنامه اصلی
+  </button>
+
+<h2 data-i18n="orchardFormTitle">🌳 ثبت باغ یا مزرعه</h2>
+<form id="orchardForm">
+<input id="name" placeholder="نام باغ یا مزرعه" data-i18n-placeholder="orchardNamePlaceholder" required>
+<input id="location" placeholder="موقعیت مکانی" data-i18n-placeholder="locationPlaceholder">
+<input id="latitude" type="number" step="any" placeholder="عرض جغرافیایی (Latitude)" data-i18n-placeholder="latitudePlaceholder">
+<input id="longitude" type="number" step="any" placeholder="طول جغرافیایی (Longitude)" data-i18n-placeholder="longitudePlaceholder">
+<input id="area" type="number" placeholder="مساحت (متر مربع)" data-i18n-placeholder="areaPlaceholder">
+<input id="trees" type="number" placeholder="تعداد درخت یا بوته" data-i18n-placeholder="treesPlaceholder">
+<select id="product">
+<option value="سیب" data-i18n="apple">سیب</option>
+<option value="گندم" data-i18n="wheat">گندم</option>
+<option value="آفتابگردان" data-i18n="sunflower">آفتابگردان</option>
+<option value="بادام" data-i18n="almond">بادام</option>
+<option value="انگور" data-i18n="grape">انگور</option>
+<option value="انجیر" data-i18n="fig">انجیر</option>
+<option value="سایر" data-i18n="other">سایر</option>
+</select>
+<textarea id="notes" placeholder="توضیحات" data-i18n-placeholder="notesPlaceholder"></textarea>
+<button type="button" id="getOrchardGPS" data-i18n="setGPS">📍 تعیین موقعیت با GPS</button>
+<button type="submit" data-i18n="save">ثبت اطلاعات</button>
+</form>
+</div>
+
+<div class="card" id="orchardListPanel">
+<h2 data-i18n="orchardListTitle">📋 باغ‌ها و مزارع ثبت‌شده</h2>
+<button type="button" id="printOrchards" data-i18n="printReport">🖨️ چاپ گزارش باغ‌ها</button>
+<div id="orchardList" data-i18n="noOrchards">هنوز اطلاعاتی ثبت نشده است.</div>
+</div>
+
+<div class="card" id="operationFormPanel">
+  <button type="button" class="boof-back-button" data-page="home">
+    ← بازگشت به برنامه اصلی
+  </button>
+
+<h2 data-i18n="operationFormTitle">🧑‍🌾 دفتر عملیات کشاورزی</h2>
+<form id="operationForm">
+<label data-i18n="selectOrchard">انتخاب باغ یا مزرعه</label>
+<select id="operationOrchard" required></select>
+
+<label data-i18n="operationType">نوع عملیات</label>
+<select id="operationType">
+<option value="آبیاری" data-i18n="irrigation">💧 آبیاری</option>
+<option value="کوددهی" data-i18n="fertilizer">🌱 کوددهی</option>
+<option value="هرس" data-i18n="pruning">✂️ هرس</option>
+<option value="سم‌پاشی" data-i18n="spraying">🧪 سم‌پاشی</option>
+</select>
+
+<label data-i18n="date">تاریخ</label>
+<input id="operationDateJalali" type="text" data-jdp readonly required placeholder="انتخاب تاریخ شمسی" data-i18n-placeholder="selectPersianDate"
+data-jdp-target-value-input="#operationDate"
+data-jdp-target-value-type="gregorian">
+<input id="operationDate" type="hidden">
+
+<label data-i18n="operationAmount">مقدار یا میزان مصرف</label>
+<input id="operationAmount" placeholder="مثلاً ۵۰۰ لیتر یا ۲ کیلوگرم" data-i18n-placeholder="amountPlaceholder">
+
+<label data-i18n="notes">توضیحات</label>
+<textarea id="operationNotes" placeholder="توضیحات عملیات" data-i18n-placeholder="operationNotesPlaceholder"></textarea>
+
+<button type="submit" data-i18n="saveOperation">ثبت عملیات</button>
+</form>
+</div>
+
+<div class="card" id="operationListPanel">
+<h2 data-i18n="operationHistoryTitle">📚 سوابق عملیات</h2>
+<label data-i18n="filterByOrchard">فیلتر بر اساس باغ</label>
+<select id="operationFilterOrchard">
+<option value="" data-i18n="allOrchards">همه باغ‌ها</option>
+</select>
+
+<label data-i18n="filterByOperation">فیلتر بر اساس نوع عملیات</label>
+<select id="operationFilterType">
+<option value="" data-i18n="allOperations">همه عملیات</option>
+<option value="آبیاری" data-i18n="irrigation">آبیاری</option>
+<option value="کوددهی" data-i18n="fertilizer">کوددهی</option>
+<option value="سم‌پاشی" data-i18n="spraying">سم‌پاشی</option>
+<option value="هرس" data-i18n="pruning">هرس</option>
+</select>
+
+<div id="operationList" data-i18n="noOperations">هنوز عملیاتی ثبت نشده است.</div>
+</div>
+
+
+<div class="card" id="irrigationPanel" style="display:none">
+  <button type="button" class="boof-back-button" data-page="home">
+    ← بازگشت به برنامه اصلی
+  </button>
+
+  <h2>💧 مدیریت آبیاری</h2>
+  <form id="irrigationForm">
+    <label>انتخاب باغ یا مزرعه</label>
+    <select id="irrigationOrchard" required></select>
+
+    <label>تاریخ آبیاری</label>
+    <input id="irrigationDateJalali" type="text" data-jdp readonly required
+      placeholder="انتخاب تاریخ شمسی"
+      data-jdp-target-value-input="#irrigationDate"
+      data-jdp-target-value-type="gregorian">
+    <input id="irrigationDate" type="hidden">
+
+    <label>مدت آبیاری (دقیقه)</label>
+    <input id="irrigationDuration" type="number" min="1" step="1" placeholder="مثلاً ۱۲۰">
+
+    <label>مقدار آب</label>
+    <input id="irrigationWaterAmount" type="number" min="0.01" step="any" placeholder="مقدار آب">
+
+    <label>واحد آب</label>
+    <select id="irrigationWaterUnit">
+      <option value="m3">متر مکعب</option>
+      <option value="liter">لیتر</option>
+    </select>
+
+    <label>روش آبیاری</label>
+    <select id="irrigationMethod">
+      <option value="drip">قطره‌ای</option>
+      <option value="flood">غرقابی</option>
+      <option value="sprinkler">بارانی</option>
+      <option value="other">سایر</option>
+    </select>
+
+    <label>توضیحات</label>
+    <textarea id="irrigationNotes" placeholder="توضیحات آبیاری"></textarea>
+
+    <button id="irrigationSubmit" type="submit">ثبت آبیاری</button>
+    <button id="irrigationCancelEdit" type="button" style="display:none">لغو ویرایش</button>
+  </form>
+
+  <hr>
+  <h3>📚 سوابق آبیاری</h3>
+  <label>فیلتر بر اساس باغ</label>
+  <select id="irrigationFilterOrchard">
+    <option value="">همه باغ‌ها</option>
+  </select>
+  <div id="irrigationSummary"></div>
+  <div id="irrigationList">در حال آماده‌سازی...</div>
+</div>
+
+
+<div class="card" id="livestockPanel" style="display:none">
+  <button type="button" class="boof-back-button" data-page="home">
+    ← بازگشت به برنامه اصلی
+  </button>
+
+  <h2>🐄 مدیریت دامداری BOOF Agri</h2>
+  <p>مدیریت مستقل دام‌ها، سلامت، تغذیه، تولید و تولیدمثل</p>
+  <div class="home-grid livestock-filter-grid">
+    <button type="button" data-livestock-filter="cattle" aria-pressed="false">
+      <strong>🐄 گاوداری</strong>
+      <span>مدیریت گاوها، گوساله‌ها، سلامت و تولید شیر</span>
+    </button>
+    <button type="button" data-livestock-filter="sheep" aria-pressed="false">
+      <strong>🐑 گوسفندداری</strong>
+      <span>مدیریت گوسفندان، بره‌ها، سلامت و زایش</span>
+    </button>
+    <button type="button" data-livestock-filter="" aria-pressed="true">
+      <strong>🐾 همه دام‌ها</strong>
+      <span>نمایش فهرست کامل دام‌ها</span>
+    </button>
+  </div>
+
+<div id="livestockStatus">آماده ثبت اطلاعات دام</div>
+
+<section class="card" id="livestockGroupsPanel">
+  <h3>📁 مدیریت گروه‌های دام</h3>
+  <p>دام‌ها را بر اساس نوع، محل نگهداری یا دسته‌بندی دلخواه گروه‌بندی کن.</p>
+
+  <form id="livestockGroupForm">
+    <label for="livestockGroupName">نام گروه</label>
+    <input id="livestockGroupName" type="text" required placeholder="مثلاً گاوهای شیری">
+
+    <label for="livestockGroupSpecies">نوع دام</label>
+    <select id="livestockGroupSpecies" required>
+      <option value="cattle">گاو</option>
+      <option value="sheep">گوسفند</option>
+    </select>
+
+    <label for="livestockGroupLocation">محل نگهداری</label>
+    <input id="livestockGroupLocation" type="text" placeholder="مثلاً جایگاه شماره ۱">
+
+    <label for="livestockGroupNotes">توضیحات</label>
+    <textarea id="livestockGroupNotes" rows="2"></textarea>
+
+    <button type="submit" id="livestockGroupSubmitButton">ثبت گروه</button>
+    <button type="button" id="cancelLivestockGroupEdit" hidden>لغو ویرایش</button>
+  </form>
+
+  <div id="livestockGroupsStatus">هنوز گروهی بارگذاری نشده است.</div>
+  <div id="livestockGroupsList"></div>
+</section>
+
+<h3>➕ ثبت دام جدید</h3>
+<form id="livestockForm">
+
+  <label>شماره پلاک</label>
+  <input id="livestockTag" type="text" placeholder="مثلاً C-001">
+
+  <label>نام دام</label>
+  <input id="livestockName" type="text" placeholder="نام دام">
+
+  <label>نوع دام</label>
+  <select id="livestockSpecies" required>
+    <option value="cattle">گاو</option>
+    <option value="sheep">گوسفند</option>
+  </select>
+
+  <label for="livestockGroup">گروه دام</label>
+  <select id="livestockGroup">
+    <option value="">بدون گروه</option>
+  </select>
+
+  <label>نژاد</label>
+  <input id="livestockBreed" type="text" placeholder="نژاد دام">
+
+  <label>جنسیت</label>
+  <select id="livestockSex" required>
+    <option value="female">ماده</option>
+    <option value="male">نر</option>
+  </select>
+
+  <label>تاریخ تولد</label>
+  <input id="livestockBirthJalali" type="text"
+    data-jdp readonly placeholder="انتخاب تاریخ شمسی"
+    data-jdp-target-value-input="#livestockBirthDate"
+    data-jdp-target-value-type="gregorian">
+  <input id="livestockBirthGregorian" type="date" style="display:none">
+  <input id="livestockBirthDate" type="hidden">
+
+  <label>تاریخ خرید یا ورود به دامداری</label>
+  <input id="livestockAcquisitionJalali" type="text"
+    data-jdp readonly placeholder="انتخاب تاریخ شمسی"
+    data-jdp-target-value-input="#livestockAcquisitionDate"
+    data-jdp-target-value-type="gregorian">
+  <input id="livestockAcquisitionGregorian" type="date" style="display:none">
+  <input id="livestockAcquisitionDate" type="hidden">
+
+  <label>وزن (کیلوگرم)</label>
+  <input id="livestockWeight" type="number" min="0" step="0.1">
+
+  <label>وضعیت دام</label>
+  <select id="livestockStatusSelect">
+    <option value="active">فعال</option>
+    <option value="sold">فروخته‌شده</option>
+    <option value="deceased">تلف‌شده</option>
+  </select>
+
+  <label>توضیحات</label>
+  <textarea id="livestockNotes" rows="3"></textarea>
+
+  <button type="submit" id="livestockSubmitButton">ثبت دام</button>
+  <button type="button" id="cancelLivestockEdit" hidden>لغو ویرایش</button>
+</form>
+
+<h3>📋 فهرست دام‌ها</h3>
+<div id="livestockList">هنوز اطلاعاتی بارگذاری نشده است.</div>
+
+</div>
+
+<div class="card" id="financePanel">
+  <button type="button" class="boof-back-button" data-page="home">
+    ← بازگشت به برنامه اصلی
+  </button>
+
+<h2>💰 حسابداری باغ و مزرعه</h2>
+
+<div class="card">
+<h3>📊 خلاصه مالی</h3>
+<p>مجموع درآمد: <strong id="financeIncome">۰</strong> تومان</p>
+<p>مجموع هزینه: <strong id="financeExpense">۰</strong> تومان</p>
+<p>سود یا زیان خالص: <strong id="financeProfit">۰</strong> تومان</p>
+</div>
+
+<form id="financeForm">
+<label>انتخاب باغ یا مزرعه</label>
+<select id="financeOrchard" required></select>
+
+<label>نوع تراکنش</label>
+<select id="financeType" required>
+<option value="income">درآمد</option>
+<option value="expense">هزینه</option>
+</select>
+
+<label>دسته‌بندی</label>
+<select id="financeCategory" required>
+<option value="فروش محصول">فروش محصول</option>
+<option value="فروش نهال">فروش نهال</option>
+<option value="کود">کود</option>
+<option value="سم">سم</option>
+<option value="کارگر">کارگر</option>
+<option value="آب و برق">آب و برق</option>
+<option value="سوخت و حمل‌ونقل">سوخت و حمل‌ونقل</option>
+<option value="ماشین‌آلات">ماشین‌آلات</option>
+<option value="سایر">سایر</option>
+</select>
+
+<label>مبلغ (تومان)</label>
+<input id="financeAmount" type="number" min="1" step="1" required placeholder="مثلاً ۵۰۰۰۰۰">
+
+<label>تاریخ</label>
+<input id="financeDateJalali" type="text" data-jdp readonly required placeholder="انتخاب تاریخ شمسی"
+data-jdp-target-value-input="#financeDate"
+data-jdp-target-value-type="gregorian">
+<input id="financeDate" type="hidden">
+
+<label>توضیحات</label>
+<textarea id="financeNotes" placeholder="شرح درآمد یا هزینه"></textarea>
+
+<button type="submit">💾 ثبت تراکنش مالی</button>
+</form>
+
+<h3>📚 سوابق مالی</h3>
+<div id="financeList">هنوز تراکنشی ثبت نشده است.</div>
+<p id="financeStatus">آماده ثبت اطلاعات مالی</p>
+</div>
+
+<p id="status">وضعیت: آماده</p>
+
+
+
+
+
+<div class="card" id="profilePanel">
+  <button type="button" class="boof-back-button" data-page="home">
+    ← بازگشت به برنامه اصلی
+  </button>
+
+<h2>📒 پرونده محصول</h2>
+<label>انتخاب محصول</label>
+<select id="profileCrop"></select>
+
+<form id="profileForm">
+<input id="profileVariety" placeholder="رقم محصول">
+<input id="profileDateJalali" type="text" data-jdp readonly placeholder="تاریخ کاشت یا احداث (شمسی)"
+data-jdp-target-value-input="#profileDate"
+data-jdp-target-value-type="gregorian">
+<input id="profileDate" type="hidden">
+
+<textarea id="profileSoil" placeholder="نوع و وضعیت خاک"></textarea>
+<textarea id="profileIrrigation" placeholder="روش و برنامه آبیاری"></textarea>
+<textarea id="profileFertilizer" placeholder="برنامه کوددهی"></textarea>
+<textarea id="profilePests" placeholder="آفات و بیماری‌ها"></textarea>
+<textarea id="profileHarvest" placeholder="زمان و اطلاعات برداشت"></textarea>
+<textarea id="profileNotes" placeholder="توضیحات تکمیلی"></textarea>
+
+<button type="submit">ذخیره پرونده محصول</button>
+</form>
+
+<p id="profileStatus">در حال بارگذاری...</p>
+<div id="profileList"></div>
+</div>
+
+
+
+<div class="card" id="diseasePanel">
+  <button type="button" class="boof-back-button" data-page="home">
+    ← بازگشت به برنامه اصلی
+  </button>
+
+<h2>🩺 تشخیص و ثبت بیماری</h2>
+<form id="diseaseForm">
+<label>محصول</label>
+<select id="diseaseCrop">
+<option>سیب</option>
+<option>گندم</option>
+<option>آفتابگردان</option>
+<option>انگور</option>
+<option>بادام</option>
+<option>گردو</option>
+<option>سایر</option>
+</select>
+
+<label>قسمت گیاه</label>
+<select id="diseasePart">
+<option>برگ</option>
+<option>میوه</option>
+<option>تنه و شاخه</option>
+<option>ریشه</option>
+<option>گل</option>
+<option>بوته کامل</option>
+</select>
+
+<label>تاریخ مشاهده</label>
+<input id="diseaseDateJalali" type="text" data-jdp readonly required placeholder="انتخاب تاریخ شمسی"
+data-jdp-target-value-input="#diseaseDate"
+data-jdp-target-value-type="gregorian">
+<input id="diseaseDate" type="hidden">
+
+<label>عکس گیاه</label>
+<input id="diseaseImage" type="file" accept="image/*" capture="environment" required>
+
+<div id="diseasePreview"></div>
+
+<label>علائم مشاهده‌شده</label>
+<textarea id="diseaseSymptoms" placeholder="مثلاً لکه‌های قهوه‌ای روی برگ، زردی، پیچیدگی برگ..." required></textarea>
+
+<button type="submit">ثبت پرونده عکس</button>
+</form>
+
+<p id="diseaseStatus">آماده دریافت عکس</p>
+<div id="diseaseList">در حال بارگذاری...</div>
+</div>
+
+
+<div class="card" id="aboutCreator">
+
+<img src="./assets/BoofAgri.png?v=3" alt="لوگوی BOOF Agri" style="display:block;width:150px;max-height:125px;object-fit:contain;margin:14px auto;border-radius:14px">
+<h3 style="color:#91e69d">امیر عبداله پور</h3>
+<p>بنیان‌گذار و توسعه‌دهنده BOOF Agri</p>
+<p>🌾 توسعه فناوری برای کشاورزی هوشمند</p>
+<p>📧 ایمیل:
+<a href="mailto:Classkabir@gmail.com" style="color:#91e69d">
+Classkabir@gmail.com
+</a>
+</p>
+<p style="color:#91e69d">BOOF Agri by WHEATPI | در حال توسعه 🚀</p>
+</div>
+
+</main>
+
+<script src="vendor/jalalidatepicker.min.js"></script>
+<script>
+jalaliDatepicker.startWatch({
+  persianDigits: true,
+  targetValueInput: "attr",
+  targetValueType: "attr"
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+window.BOOF_PI = { ready: false, error: null, initPromise: null };
+
+window.BOOF_PI.initPromise = (async () => {
+    if (!window.Pi || typeof window.Pi.init !== "function") {
+        window.BOOF_PI.error = "Pi SDK not loaded";
+        console.error("BOOF Agri Pi SDK is not available");
+        return false;
+    }
+
+    try {
+        await window.Pi.init({ version: "2.0", sandbox: true });
+        window.BOOF_PI.ready = true;
+        console.log("BOOF Agri Pi SDK initialized in Sandbox");
+        return true;
+    } catch (error) {
+        window.BOOF_PI.error = error.message || String(error);
+        console.error("BOOF Agri Pi initialization failed:", error);
+        return false;
+    }
+})();
+</script>
+<script src="js/data-events.js?v=1"></script>
+    <script src="js/auth.js?v=2"></script>
+<script src="js/irrigation.js?v=2"></script>
+<script src="js/user-menu.js?v=3"></script>
+<script src="js/inventory.js?v=2"></script>
+<script src="js/app.js?v=8"></script>
+
+<script src="js/operations.js?v=3"></script>
+<script src="js/dashboard.js?v=5"></script>
+<script src="js/crops.js"></script>
+<script src="js/varieties.js?v=2"></script>
+<script src="js/profiles.js?v=4"></script>
+<script src="js/disease.js?v=2"></script>
+<script src="js/finance.js?v=6"></script>
+<script src="vendor/chart.umd.min.js?v=463"></script>
+    <script src="js/weather.js"></script>
+<script src="js/page-nav.js?v=5"></script>
+<script src="js/theme.js?v=1"></script>
+<script src="js/language.js?v=5"></script>
+<script src="js/livestock.js?v=6"></script>
+
+<script>
+(() => {
+  const splash = document.getElementById("rostaSplash");
+  const tagline = document.getElementById("rostaSplashTagline");
+  if (!splash || !tagline) return;
+
+  function updateSplashLanguage(lang) {
+    tagline.textContent = lang === "en"
+      ? "Grow Smarter. Harvest Better."
+      : "هوشمندتر رشد کن، بهتر برداشت کن.";
+  }
+
+  updateSplashLanguage(localStorage.getItem("wheatpi_language") || "fa");
+
+  window.addEventListener("languageChanged", event => {
+    updateSplashLanguage(event.detail?.lang || "fa");
+  });
+
+  function rostaSplashTimer() {
+    updateSplashLanguage(localStorage.getItem("wheatpi_language") || "fa");
+    setTimeout(() => {
+      splash.classList.add("hide");
+      setTimeout(() => splash.remove(), 600);
+    }, 2000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", rostaSplashTimer, { once: true });
+  } else {
+    rostaSplashTimer();
+  }
+})();
+</script>
+
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("WHEATPI PWA READY"))
+      .catch(error => console.error("PWA ERROR:", error));
+  });
+}
+</script>
+
+<div id="gpsDiagnostic" style="padding:12px;margin:10px;background:#eee;color:#111;border-radius:8px;direction:ltr">
+Checking GPS...
+</div>
+<script>
+document.getElementById("gpsDiagnostic").textContent =
+  "Geolocation: " + (!!navigator.geolocation) +
+  " | Secure context: " + window.isSecureContext;
+</script>
+<script src="js/date-widget.js?v=3"></script>
+<script src="js/assistant.js?v=1"></script>
+
+<script src="js/analytics.js?v=1"></script>
+</body>
+</html>

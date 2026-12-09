@@ -1,0 +1,28 @@
+{
+  "fruit_trees": [
+    {"id":"apple","name":"سیب","english":"Apple","category":"درخت میوه"},
+    {"id":"grape","name":"انگور","english":"Grape","category":"درخت میوه"},
+    {"id":"almond","name":"بادام","english":"Almond","category":"درخت میوه"},
+    {"id":"walnut","name":"گردو","english":"Walnut","category":"درخت میوه"},
+    {"id":"fig","name":"انجیر","english":"Fig","category":"درخت میوه"},
+    {"id":"pear","name":"گلابی","english":"Pear","category":"درخت میوه"},
+    {"id":"cherry","name":"گیلاس","english":"Cherry","category":"درخت میوه"},
+    {"id":"sour_cherry","name":"آلبالو","english":"Sour Cherry","category":"درخت میوه"},
+    {"id":"peach","name":"هلو","english":"Peach","category":"درخت میوه"},
+    {"id":"plum","name":"آلو","english":"Plum","category":"درخت میوه"},
+    {"id":"apricot","name":"زردآلو","english":"Apricot","category":"درخت میوه"},
+    {"id":"pomegranate","name":"انار","english":"Pomegranate","category":"درخت میوه"}
+  ],
+  "field_crops": [
+    {"id":"wheat","name":"گندم","english":"Wheat","category":"زراعی"},
+    {"id":"barley","name":"جو","english":"Barley","category":"زراعی"},
+    {"id":"sunflower","name":"آفتابگردان","english":"Sunflower","category":"زراعی"},
+    {"id":"corn","name":"ذرت","english":"Corn","category":"زراعی"},
+    {"id":"canola","name":"کلزا","english":"Canola","category":"زراعی"},
+    {"id":"chickpea","name":"نخود","english":"Chickpea","category":"زراعی"},
+    {"id":"lentil","name":"عدس","english":"Lentil","category":"زراعی"},
+    {"id":"potato","name":"سیب‌زمینی","english":"Potato","category":"زراعی"},
+    {"id":"sugar_beet","name":"چغندرقند","english":"Sugar Beet","category":"زراعی"},
+    {"id":"rice","name":"برنج","english":"Rice","category":"زراعی"}
+  ]
+}
