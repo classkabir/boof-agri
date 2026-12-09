@@ -1,0 +1,16 @@
+[build]
+  publish = "app"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/pi/verify"
+  to = "/.netlify/functions/pi-verify"
+  status = 200
+
+[[redirects]]
+  from = "/api/"
+  to = "/.netlify/functions/status"
+  status = 200
