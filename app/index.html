@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#183c2a">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>BOOF Agri by WHEATPI</title>
+<title>RAVEN AGRI | Smart Agriculture</title>
 <link rel="stylesheet" href="dashboard.css?v=5">
 <style>
 body{margin:0;background:radial-gradient(ellipse at top,#38234f 0%,#171020 58%);color:white;font-family:Tahoma,sans-serif}
@@ -47,13 +47,14 @@ button{background:#91e69d;color:#102016;font-weight:bold}
   align-items: center;
   justify-content: center;
   gap: 18px;
-  background: radial-gradient(ellipse at top, #38234f 0%, #171020 70%);
+  background: radial-gradient(ellipse at top, #244b36 0%, #101c17 72%);
   opacity: 1;
   transition: opacity .55s ease;
 }
 #rostaSplash img {
-  width: 190px;
-  height: 190px;
+  width: min(82vw, 360px);
+  max-height: 42vh;
+  height: auto;
   object-fit: contain;
 }
 #rostaSplash h2 {
@@ -73,17 +74,17 @@ button{background:#91e69d;color:#102016;font-weight:bold}
   pointer-events: none;
 }
 </style>
-<div id="rostaSplash" aria-label="BOOF Agri">
-  <img src="./assets/BoofAgri.png?v=3" alt="BOOF Agri">
-  <h2>BOOF Agri</h2>
-  <p id="rostaSplashTagline">هوشمندتر رشد کن، بهتر برداشت کن.</p>
+<div id="rostaSplash" aria-label="RAVEN AGRI">
+  <img src="./assets/RAVEN-SPLASH.png" alt="RAVEN AGRI">
+  <h2>RAVEN AGRI</h2>
+  <p id="rostaSplashTagline">هوشمندی در هر برداشت</p>
 </div>
 
 <header style="position:relative;padding-top:8px;overflow:visible">
-<img class="boof-header-logo" src="./assets/BoofAgri.png?v=3" alt="BOOF Agri" style="display:block;width:min(210px,65vw);max-height:110px;height:auto;object-fit:contain;margin:8px auto 12px">
+<img class="boof-header-logo" src="./assets/RAVENAGRI.png" alt="RAVEN AGRI" style="display:block;width:100%;max-width:720px;max-height:180px;height:auto;object-fit:contain;margin:8px auto 12px">
 <p id="brandSubtitle" data-i18n="brandSubtitle">دستیار هوشمند کشاورزی</p>
-<p id="brandTaglineEn" style="font-size:14px;font-weight:bold;margin:8px 0 2px">Grow Smarter. Harvest Better.</p>
-<p id="brandTaglineFa" style="font-size:13px;margin:2px 0 10px">هوشمندتر رشد کن، بهتر برداشت کن.</p>
+<p id="brandTaglineEn" style="font-size:14px;font-weight:bold;margin:8px 0 2px">INTELLIGENCE IN EVERY HARVEST</p>
+<p id="brandTaglineFa" style="font-size:13px;margin:2px 0 10px">هوشمندی در هر برداشت</p>
 <div class="settings-menu-wrap" style="position:absolute;top:8px;right:8px;z-index:1100;display:inline-block;margin:0">
   <button type="button" id="settingsMenuButton"
     aria-label="تنظیمات" title="تنظیمات" aria-expanded="false"
@@ -131,7 +132,7 @@ style="display:block;width:100%;margin:6px 0;padding:10px;text-align:right">🦉
 
 </div>
 <div class="card" id="homeMenu">
-  <h2 data-i18n="sectionsTitle">🌾 بخش‌های BOOF Agri</h2>
+  <h2 data-i18n="sectionsTitle">🌾 بخش‌های RAVEN AGRI</h2>
   <div class="home-grid">
     <button type="button" data-page="home" data-i18n="navHome">🏠 صفحه اصلی</button>
     <button type="button" data-page="weather" data-i18n="navWeather">🌦️ هواشناسی</button>
@@ -153,7 +154,7 @@ style="display:block;width:100%;margin:6px 0;padding:10px;text-align:right">🦉
 
 
 <div class="card" id="analyticsPanel" style="display:none">
-  <h2>📊 آمار و عملکرد BOOF Agri</h2>
+  <h2>📊 آمار و عملکرد RAVEN AGRI</h2>
   <button type="button" data-page="home">← بازگشت به صفحه اصلی</button>
   <p id="analyticsStatus">در انتظار دریافت اطلاعات...</p>
   <div class="analytics-grid">
@@ -185,7 +186,7 @@ style="display:block;width:100%;margin:6px 0;padding:10px;text-align:right">🦉
 </div>
 
 <div class="card" id="themePanel" style="display:none">
-  <h2>🎨 استودیوی رنگ BOOF Agri</h2>
+  <h2>🎨 استودیوی رنگ RAVEN AGRI</h2>
 <button type="button" data-page="home" style="width:100%;margin:8px 0 12px">✕ بستن تنظیمات ظاهر</button>
   <p>ظاهر برنامه را مطابق سلیقه خود انتخاب کن. انتخابت به‌صورت خودکار ذخیره می‌شود.</p>
   <div class="theme-grid">
@@ -294,7 +295,7 @@ style="display:block;width:100%;margin:6px 0;padding:10px;text-align:right">🦉
 <h2 data-i18n="dashboardPanelTitle">📊 مرکز مدیریت هوشمند مزرعه</h2>
 <div class="welcome-banner" id="welcomeBanner">
   <div class="welcome-copy">
-    <span class="welcome-kicker">BOOF Agri</span>
+    <span class="welcome-kicker">RAVEN AGRI</span>
     <h3 data-i18n="welcomeTitle">به مزرعه هوشمند خودت خوش آمدی 🌱</h3>
     <p data-i18n="welcomeDescription">همه چیز برای مدیریت بهتر، رشد بیشتر و برداشت پربارتر آماده است.</p>
   </div>
@@ -310,7 +311,7 @@ style="display:block;width:100%;margin:6px 0;padding:10px;text-align:right">🦉
   <textarea id="aiQuestion" rows="3" placeholder="مثلاً چرا برگ درخت سیب زرد می‌شود؟" data-i18n-placeholder="assistantPlaceholder"></textarea>
   <button type="button" id="askAssistant" data-i18n="assistantSend">✨ ارسال سؤال</button>
   <div id="aiAnswer" hidden></div>
-  <small data-i18n="assistantFootnote">پاسخ‌گویی بر پایه بانک دانش کشاورزی BOOF Agri 🌱</small>
+  <small data-i18n="assistantFootnote">پاسخ‌گویی بر پایه بانک دانش کشاورزی RAVEN AGRI 🌱</small>
 </div>
 
 <div id="dashboard">در حال محاسبه...</div>
@@ -509,7 +510,7 @@ data-jdp-target-value-type="gregorian">
     ← بازگشت به برنامه اصلی
   </button>
 
-  <h2>🐄 مدیریت دامداری BOOF Agri</h2>
+  <h2>🐄 مدیریت دامداری RAVEN AGRI</h2>
   <p>مدیریت مستقل دام‌ها، سلامت، تغذیه، تولید و تولیدمثل</p>
   <div class="home-grid livestock-filter-grid">
     <button type="button" data-livestock-filter="cattle" aria-pressed="false">
@@ -770,16 +771,16 @@ data-jdp-target-value-type="gregorian">
 
 <div class="card" id="aboutCreator">
 
-<img src="./assets/BoofAgri.png?v=3" alt="لوگوی BOOF Agri" style="display:block;width:150px;max-height:125px;object-fit:contain;margin:14px auto;border-radius:14px">
+<img src="./assets/RAVENAGRI.png" alt="لوگوی RAVEN AGRI" style="display:block;width:min(100%,360px);max-height:120px;object-fit:contain;margin:14px auto;border-radius:14px">
 <h3 style="color:#91e69d">امیر عبداله پور</h3>
-<p>بنیان‌گذار و توسعه‌دهنده BOOF Agri</p>
+<p>بنیان‌گذار و توسعه‌دهنده RAVEN AGRI</p>
 <p>🌾 توسعه فناوری برای کشاورزی هوشمند</p>
 <p>📧 ایمیل:
 <a href="mailto:Classkabir@gmail.com" style="color:#91e69d">
 Classkabir@gmail.com
 </a>
 </p>
-<p style="color:#91e69d">BOOF Agri by WHEATPI | در حال توسعه 🚀</p>
+<p style="color:#91e69d">RAVEN AGRI | Smart Agriculture | در حال توسعه 🚀</p>
 </div>
 
 </main>
@@ -799,18 +800,18 @@ window.BOOF_PI = { ready: false, error: null, initPromise: null };
 window.BOOF_PI.initPromise = (async () => {
     if (!window.Pi || typeof window.Pi.init !== "function") {
         window.BOOF_PI.error = "Pi SDK not loaded";
-        console.error("BOOF Agri Pi SDK is not available");
+        console.error("RAVEN AGRI Pi SDK is not available");
         return false;
     }
 
     try {
         await window.Pi.init({ version: "2.0", sandbox: true });
         window.BOOF_PI.ready = true;
-        console.log("BOOF Agri Pi SDK initialized in Sandbox");
+        console.log("RAVEN AGRI Pi SDK initialized in Sandbox");
         return true;
     } catch (error) {
         window.BOOF_PI.error = error.message || String(error);
-        console.error("BOOF Agri Pi initialization failed:", error);
+        console.error("RAVEN AGRI Pi initialization failed:", error);
         return false;
     }
 })();
@@ -844,8 +845,8 @@ window.BOOF_PI.initPromise = (async () => {
 
   function updateSplashLanguage(lang) {
     tagline.textContent = lang === "en"
-      ? "Grow Smarter. Harvest Better."
-      : "هوشمندتر رشد کن، بهتر برداشت کن.";
+      ? "INTELLIGENCE IN EVERY HARVEST"
+      : "هوشمندی در هر برداشت";
   }
 
   updateSplashLanguage(localStorage.getItem("wheatpi_language") || "fa");

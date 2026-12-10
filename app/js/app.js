@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <html lang="${lang}" dir="${direction}">
       <head>
         <meta charset="UTF-8">
-        <title>${isEnglish ? "Orchard Report - BOOF Agri" : "گزارش باغ‌ها - BOOF Agri"}</title>
+        <title>${isEnglish ? "Orchard Report - RAVEN AGRI" : "گزارش باغ‌ها - RAVEN AGRI"}</title>
         <style>
           body { font-family: sans-serif; direction: ${direction}; padding: 25px; color: #222; }
           h1 { text-align: center; }
@@ -232,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </style>
       </head>
       <body>
-        <h1>🌾 BOOF Agri</h1>
+        <h1>🌾 RAVEN AGRI</h1>
         <h2>${reportTitle}</h2>
         <p>${t("printDate")}: ${printDate}</p>
         ${report.outerHTML}
