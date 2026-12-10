@@ -1,11 +1,11 @@
-const CACHE_NAME = "wheatpi-agro-v27";
+const CACHE_NAME = "raven-agri-v28";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon.svg",
-  "./assets/BoofAgri.png",
+  "./assets/RAVENAGRI.png",
   "./dashboard.css",
   "./js/auth.js",
   "./js/data-events.js",

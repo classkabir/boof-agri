@@ -5,7 +5,7 @@ exports.handler = async () => ({
     "Cache-Control": "no-store"
   },
   body: JSON.stringify({
-    project: "BOOF Agri by WHEATPI",
+    project: "RAVEN AGRI",
     version: "0.1.0",
     status: "running",
     languages: ["fa", "en"],
