@@ -1,4 +1,4 @@
-const CACHE_NAME = "raven-agri-v28";
+const CACHE_NAME = "raven-agri-v44";
 
 const APP_FILES = [
   "./",
