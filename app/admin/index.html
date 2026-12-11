@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b18">
+  <title>RAVEN ADMIN</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="loginPanel" class="login-card">
+      <div class="brand-mark">R</div>
+      <p class="eyebrow">RAVEN AGRI</p>
+      <h1>RAVEN ADMIN</h1>
+      <p class="muted">پنل مستقل مدیریت سامانه</p>
+
+      <form id="loginForm">
+        <label for="email">ایمیل حساب مدیریتی</label>
+        <input id="email" type="email" autocomplete="username" required>
+
+        <label for="password">رمز عبور</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+
+        <button id="loginButton" type="submit">ورود به پنل</button>
+      </form>
+      <p id="loginMessage" class="message" role="status"></p>
+      <p class="security-note">دسترسی فقط برای مدیران تأییدشده امکان‌پذیر است.</p>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">RAVEN AGRI</p>
+          <h1>RAVEN ADMIN</h1>
+        </div>
+        <button id="logoutButton" class="logout">خروج</button>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="muted">خوش آمدید</p>
+          <h2 id="adminEmail">مدیر</h2>
+          <span id="adminRole" class="role-badge"></span>
+        </div>
+        <div class="owl">R</div>
+      </section>
+
+      <section class="stats-section" aria-labelledby="statsTitle">
+        <div class="stats-heading">
+          <div>
+            <p class="eyebrow">LIVE SYSTEM OVERVIEW</p>
+            <h2 id="statsTitle" class="section-title">نمای کلی سامانه</h2>
+          </div>
+          <button id="refreshStats" class="refresh-button" type="button">بروزرسانی آمار</button>
+        </div>
+        <p id="statsStatus" class="stats-status" role="status">آمار پس از ورود مدیر دریافت می‌شود.</p>
+        <div class="stats-grid">
+          <article class="stat-card"><span>کاربران ثبت‌شده</span><strong id="statUsers">—</strong></article>
+          <article class="stat-card"><span>باغ‌ها</span><strong id="statOrchards">—</strong></article>
+          <article class="stat-card"><span>عملیات کشاورزی</span><strong id="statOperations">—</strong></article>
+          <article class="stat-card"><span>دام‌ها</span><strong id="statLivestock">—</strong></article>
+          <article class="stat-card"><span>انبار نهاده‌ها</span><strong id="statInventory">—</strong></article>
+          <article class="stat-card"><span>زنبورستان‌ها</span><strong id="statApiaries">—</strong></article>
+          <article class="stat-card"><span>گله‌های طیور</span><strong id="statPoultry">—</strong></article>
+          <article class="stat-card"><span>مدیران سامانه</span><strong id="statAdmins">—</strong></article>
+        </div>
+        <p id="statsUpdated" class="stats-updated"></p>
+      </section>
+
+      <h2 class="section-title">مرکز مدیریت</h2>
+      <div class="module-grid">
+        <article class="module-card"><span>01</span><h3>مدیریت کاربران</h3><p>حساب‌های کاربران</p><small>در مرحله بعد</small></article>
+        <article class="module-card"><span>02</span><h3>اشتراک‌ها</h3><p>پلن‌ها و اشتراک‌ها</p><small>در مرحله بعد</small></article>
+        <article class="module-card"><span>03</span><h3>تراکنش‌ها</h3><p>بررسی پرداخت‌ها</p><small>در مرحله بعد</small></article>
+        <article class="module-card"><span>04</span><h3>پشتیبانی</h3><p>درخواست‌های کاربران</p><small>در مرحله بعد</small></article>
+        <article class="module-card"><span>05</span><h3>اطلاعیه‌ها</h3><p>پیام‌های عمومی</p><small>در مرحله بعد</small></article>
+        <article class="module-card"><span>06</span><h3>گزارش فعالیت</h3><p>سوابق عملیات مدیریتی</p><small>در مرحله بعد</small></article>
+      </div>
+      <footer>RAVEN ADMIN · Smart Farming. Better Harvest.</footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
